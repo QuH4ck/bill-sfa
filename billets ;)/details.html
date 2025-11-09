@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Billet Ambondrona</title>
+  <link rel="stylesheet" href="style.css" />
+  
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>SEHO Ambondrona</h1>
+      <h2 class="subtitle">Réservation de billet</h2>
+    </header>
+
+    <div class="compteurs">
+      <h2>Statistiques par type de billet</h2>
+      <ul id="stats">
+        <li class="vip">VIP : <span id="countVIP">0</span></li>
+        <li class="invitation">Invitation : <span id="countInvitation">0</span></li>
+        <li class="fanzone">Fan Zone : <span id="countFanZone">0</span></li>
+      </ul>
+    </div>
+    <main>
+  
+      <input type="file" id="importCSV" accept=".csv" class="btn-small" />
+
+      <div id="result" class="result"></div>
+
+      <section class="billet-list">
+        <h2>Billets réservés</h2>
+        <table id="billetsTable" class="billets-table">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Type</th>
+              <th>Nombre</th>
+              <th>Point de vente</th>
+              <th>Paiement</th>
+              <th>Livraison</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+</body>
+    <button id="refreshBtn" class="btn-small">Actualiser</button>
+    <button id="exportCSV" class="btn-small">Exporter en CSV</button>
+
+    <footer>
+      <p>&copy; 2025 Paroisse Saint François d'Assise Andravoahangy. Tous droits réservés.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

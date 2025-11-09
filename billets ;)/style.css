@@ -1,0 +1,318 @@
+:root {
+  --vatican-gold: #FFD700;
+  --francois-brown: #8B4513;
+  --light-gold: #FFF8DC;
+  --dark-brown: #654321;
+  --text: #130801;
+  --bg: #a79e84;
+  --accent: #FF6F61;
+  --border-soft: #E0C68B;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 15px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+h1, h2 {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.container {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding: 15px;
+  background: linear-gradient(135deg, var(--vatican-gold), #FFC107);
+  color: white;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(139, 69, 19, 0.25);
+}
+
+.header h1 {
+  font-size: 2.8rem;
+  text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-style: italic;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.compteurs {
+  text-align: left;
+}
+
+#stats {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  padding: 0;
+  font-size: x-large;
+  font-weight: bold;
+}
+
+#stats li {
+      font-weight: bold;
+    }
+    .vip { color: #73026f; }
+    .invitation { color: #FFD700; }
+    .fanzone { color: #17158d; }
+
+.vip { color: #3f071c; }
+.invitation { color: #edcd1a; }
+.fanzone { color: #C0C0C0; }
+
+.form-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-card label,
+.form-card input,
+.form-card select {
+  grid-column: span 2;
+}
+
+@media (min-width: 600px) {
+  .form-card label,
+  .form-card input,
+  .form-card select {
+    grid-column: span 1;
+  }
+}
+
+.form-card.groupe {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-card h2 {
+  color: var(--francois-brown);
+  margin-bottom: 22px;
+  font-size: 1.8rem;
+}
+
+label {
+  display: block;
+  font-weight: 100;
+  margin: 16px 0 6px;
+  color: var(--dark-brown);
+}
+
+input, select {
+  width: 100%;
+  padding: 5px;
+  border: 1.8px solid #ddd;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--vatican-gold);
+  box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.25);
+}
+
+button {
+  padding: 12px 20px;
+  background: var(--francois-brown);
+  color: white;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: background 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--dark-brown);
+  transform: scale(1.03);
+}
+
+.btn-small {
+  background: var(--vatican-gold);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.result {
+  margin: 20px 0;
+  padding: 16px;
+  border-radius: 10px;
+  font-weight: bold;
+  text-align: center;
+  font-size: 1.1rem;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result.success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.result.error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cd;
+}
+
+.billets-list {
+  background: var(--light-gold);
+  padding: 18px;
+  border-radius: 10px;
+  font-family: monospace;
+  white-space: pre-wrap;
+  max-height: 450px;
+  overflow-y: auto;
+  border: 1.5px dashed var(--francois-brown);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+footer {
+  text-align: center;
+  margin-top: 60px;
+  padding: 25px;
+  color: var(--dark-brown);
+  font-size: 0.85rem;
+  font-style: italic;
+  border-top: 1px solid #ddd;
+}
+
+ul {
+  text-align: center;
+  font-weight: bold;
+  margin: 0 5px;
+}
+
+span {
+  margin-right: 20px;
+}
+
+.billets-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.billets-table th,
+.billets-table td {
+  padding: 12px;
+  border: 1px solid var(--border-soft);
+  text-align: left;
+}
+
+.billets-table th {
+  background-color: var(--vatican-gold);
+  color: var(--text);
+}
+
+.billets-table tr:nth-child(even) {
+  background-color: #f9f5e9;
+}
+
+/* Onglets */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #ccc;
+}
+
+.tab-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  background-color: transparent;
+  font-weight: bold;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+  border-bottom: 2px solid #007BFF;
+  color: #007BFF;
+}
+
+/* Contenu des onglets */
+.tab-content {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 0.5s ease, max-height 0.5s ease;
+}
+
+.tab-content.active {
+  opacity: 1;
+  max-height: 1000px;
+  overflow: visible;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .tabs {
+    flex-direction: column;
+  }
+
+  .tab-btn {
+    width: 100%;
+    text-align: left;
+  }
+}
+
+#searchInput {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 2px solid var(--border-soft);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.compact-form {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 10px;
+  font-size: 0.9rem;
+  background-color: #fff8dc;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.compact-form label {
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+.compact-form input,
+.compact-form select {
+  padding: 6px;
+  font-size: 0.85rem;
+}

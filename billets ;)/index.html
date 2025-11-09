@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestion des Billets</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .tab-btn.active { font-weight: bold; }
+    table, th, td { border: 1px solid black; border-collapse: collapse; padding: 5px; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>SEHO Ambondrona</h1>
+    <h2 class="subtitle">Gestion des billets</h2>
+  </header>
+
+  <!-- Onglets -->
+  <div>
+    <button class="tab-btn active" data-tab="formTab">Saisie Commandes</button>
+    <button class="tab-btn" data-tab="listTab">Liste des Commandes</button>
+    <button class="tab-btn" data-tab="statsTab">Statistiques</button>
+  </div>
+
+  <!-- Formulaire -->
+  <div id="formTab" class="tab-content active">
+    <h2>Formulaire de Saisie</h2>
+    <form id="billetForm">
+      <label>Nom: <input type="text" id="nom" required></label><br>
+      <label>Contact: <input type="text" id="contact" required></label><br>
+      <label>Lieu: 
+        <select id="lieu" required>
+          <option value="Ekar SFA">Ekar SFA</option>
+          <option value="Shop Liantsoa">Shop Liantsoa</option>
+        </select>
+      </label><br>
+      <label>Type:
+        <select id="type_billet" required>
+          <option value="">--Choisir--</option>
+          <option value="VIP">VIP</option>
+          <option value="Invitation">Invitation</option>
+          <option value="Fan Zone">Fan Zone</option>
+        </select>
+      </label><br>
+      <label>Nombre: <input type="number" id="nombre_billets" required></label><br>
+      <label>Montant: <input type="text" id="montant" readonly></label><br>
+      <label>Payée:
+        <select id="payee" required>
+          <option value="impaye">NON</option>
+          <option value="paye">OUI</option>
+        </select>
+      </label><br>
+      <label>Date Paiement: <input type="date" id="date_paiement"></label><br>
+      <label>Date Livraison: <input type="date" id="date_livraison"></label><br>
+      <div id="stockRestant">Stock restant : </div><br>
+      <button type="submit" id="submitBtn">Ajouter</button>
+    </form>
+  </div>
+
+  <!-- Liste -->
+  <div id="listTab" class="tab-content">
+    <h2>Liste des billets</h2>
+    <label>Filtrer par type:
+      <select id="filtreType">
+        <option value="Tous">Tous</option>
+        <option value="VIP">VIP</option>
+        <option value="Invitation">Invitation</option>
+        <option value="Fan Zone">Fan Zone</option>
+      </select>
+    </label>
+    <label>Rechercher: <input type="text" id="searchInput"></label>
+    <button id="resetSearch">Réinitialiser</button>
+
+    <table id="billetsTable">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Type</th>
+          <th>Nombre</th>
+          <th>Lieu</th>
+          <th>Paiement</th>
+          <th>Livraison</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <br>
+    <button id="exportCSV">📤 Exporter CSV</button>
+    <input type="file" id="importCSV" accept=".csv">
+  </div>
+
+  <!-- Statistiques -->
+  <div id="statsTab" class="tab-content">
+    <h2>Statistiques</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Type de billet</th>
+          <th>Payés</th>
+          <th>Non payés</th>
+          <th>Montant payé (Ar)</th>
+          <th>Montant non payé (Ar)</th>
+          <th>Stock restant</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>VIP</td>
+          <td id="statVIPPayes">0</td>
+          <td id="statVIPNonPayes">0</td>
+          <td id="montantVIPPayes">0</td>
+          <td id="montantVIPNonPayes">0</td>
+          <td id="stockVIP">0</td>
+        </tr>
+        <tr>
+          <td>Invitation</td>
+          <td id="statInvitationPayes">0</td>
+          <td id="statInvitationNonPayes">0</td>
+          <td id="montantInvitationPayes">0</td>
+          <td id="montantInvitationNonPayes">0</td>
+          <td id="stockInvitation">0</td>
+        </tr>
+        <tr>
+          <td>Fan Zone</td>
+          <td id="statFanZonePayes">0</td>
+          <td id="statFanZoneNonPayes">0</td>
+          <td id="montantFanZonePayes">0</td>
+          <td id="montantFanZoneNonPayes">0</td>
+          <td id="stockFanZone">0</td>
+        </tr>
+        <tr>
+          <th>Total</th>
+          <th id="statTotalPayes">0</th>
+          <th id="statTotalNonPayes">0</th>
+          <th id="montantTotalPayes">0</th>
+          <th id="montantTotalNonPayes">0</th>
+          <th id="stockTotal">0</th>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Commandes Payées</h2>
+    <table id="tablePayees">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Contact</th>
+          <th>Type</th>
+          <th>Nombre</th>
+          <th>Lieu</th>
+          <th>Date Paiement</th>
+          <th>Date Livraison</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>Commandes Non Payées</h2>
+    <table id="tableNonPayees">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Contact</th>
+          <th>Type</th>
+          <th>Nombre</th>
+          <th>Lieu</th>
+          <th>Date Paiement</th>
+          <th>Date Livraison</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
